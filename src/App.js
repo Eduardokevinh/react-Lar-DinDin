@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { initializeApp } from 'firebase/app';
 import { 
   getFirestore, collection, addDoc, query, onSnapshot, 
@@ -252,13 +252,19 @@ export default function App() {
     return `${now.getFullYear()}-W${week}`;
   };
 
-  const isTaskDoneToday = (taskId, kidId) => {
-    const today = new Date().toDateString();
-    return logs.some(l => 
-      l.userId === kidId && l.taskId === taskId && l.timestamp && 
-      new Date(l.timestamp.seconds * 1000).toDateString() === today &&
-      (l.status === 'pending' || l.status === 'approved')
+  const tasksDoneTodaySet = useMemo(() => {
+    const todayStr = new Date().toDateString();
+    return new Set(
+      logs.filter(l =>
+        l.timestamp &&
+        (l.status === 'pending' || l.status === 'approved') &&
+        new Date(l.timestamp.seconds * 1000).toDateString() === todayStr
+      ).map(l => `${l.taskId}-${l.userId}`)
     );
+  }, [logs]);
+
+  const isTaskDoneToday = (taskId, kidId) => {
+    return tasksDoneTodaySet.has(`${taskId}-${kidId}`);
   };
 
   const calculateStats = (kidId) => {
