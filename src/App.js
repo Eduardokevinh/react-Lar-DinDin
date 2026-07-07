@@ -31,6 +31,13 @@ const db = getFirestore(app);
 const appId = "lardindin-public"; 
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
 
+export const getCurrentWeekId = (date = new Date()) => {
+  const now = date;
+  const start = new Date(now.getFullYear(), 0, 1);
+  const week = Math.ceil((((now - start) / 86400000) + start.getDay() + 1) / 7);
+  return `${now.getFullYear()}-W${week}`;
+};
+
 // --- DADOS ---
 const DEFAULT_USERS = [
   { id: 'kid1', name: 'Alice', age: 9, ceiling: 10.00, avatar: '👧🏻', role: 'kid' },
@@ -243,13 +250,6 @@ export default function App() {
   const handleModeration = async (logId, status) => {
     if (!db) return;
     await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'task_logs', logId), { status });
-  };
-
-  const getCurrentWeekId = () => {
-    const now = new Date();
-    const start = new Date(now.getFullYear(), 0, 1);
-    const week = Math.ceil((((now - start) / 86400000) + start.getDay() + 1) / 7);
-    return `${now.getFullYear()}-W${week}`;
   };
 
   const isTaskDoneToday = (taskId, kidId) => {
