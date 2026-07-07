@@ -118,9 +118,16 @@ export default function App() {
 
   useEffect(() => {
     if (auth) {
-      signInAnonymously(auth).catch((error) => console.error("Erro auth:", error));
+      const signInPromise = signInAnonymously(auth);
+      if (signInPromise && signInPromise.catch) {
+        signInPromise.catch((error) => console.error("Erro auth:", error));
+      }
       const unsubscribe = onAuthStateChanged(auth, setUser);
-      return () => unsubscribe();
+      return () => {
+        if (typeof unsubscribe === 'function') {
+          unsubscribe();
+        }
+      };
     }
   }, []);
 
