@@ -13,15 +13,15 @@ import {
 } from 'lucide-react';
 
 // --- SUAS CONFIGURAÇÕES ---
-const GEMINI_API_KEY = "AIzaSyClW_-6B428BExPQ7HzGYxSdw00qkqEGBI"; 
+const GEMINI_API_KEY = process.env.REACT_APP_GEMINI_API_KEY;
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAcvODCwI6EohMoQ7nwe-k_ZPGEwWjE7Ro",
-  authDomain: "lar-dindin.firebaseapp.com",
-  projectId: "lar-dindin",
-  storageBucket: "lar-dindin.firebasestorage.app",
-  messagingSenderId: "899622457188",
-  appId: "1:899622457188:web:f327b57749cc1aaf24f471"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID
 };
 
 // --- INICIALIZAÇÃO ---
