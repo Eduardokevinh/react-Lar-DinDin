@@ -94,6 +94,18 @@ const getDateInfo = () => {
   return { formattedDate, countdownString };
 };
 
+export const callGemini = async (prompt) => {
+  try {
+    const response = await fetch(GEMINI_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await response.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Erro na IA.";
+  } catch (error) { return "Erro de conexão."; }
+};
+
 export default function App() {
   const [user, setUser] = useState(null);
   const [appUsers, setAppUsers] = useState(DEFAULT_USERS);
@@ -179,18 +191,6 @@ export default function App() {
       console.error(e);
       alert("Erro ao salvar foto.");
     }
-  };
-
-  const callGemini = async (prompt) => {
-    try {
-      const response = await fetch(GEMINI_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      const data = await response.json();
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || "Erro na IA.";
-    } catch (error) { return "Erro de conexão."; }
   };
 
   const generateParentFeedback = async (kidId, stats, currentTotal, ceiling) => {
